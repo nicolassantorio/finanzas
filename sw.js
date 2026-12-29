@@ -1,5 +1,5 @@
 // Guarda la app para abrirla sin conexion. Los datos no pasan por aqui.
-const C='finanzas-8fd0bc5e',F=['./','index.html','manifest.webmanifest','icono-180.png','icono-192.png','icono-512.png','config.js'];
+const C='finanzas-2bdb9688',F=['./','index.html','manifest.webmanifest','icono-180.png','icono-192.png','icono-512.png','config.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('finanzas-')&&x!==C&&x!=='finanzas-ocr').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
